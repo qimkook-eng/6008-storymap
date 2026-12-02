@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Potential Consumer Identification</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --red: #AD3030;
+    --text: #333333;
+    --muted: #777777;
+    --border: #DDDDDD;
+    --background: #F7F7F7;
+}
+
+body {
+    margin: 0;
+    padding: 18px;
+    background: var(--background);
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.header h1 {
+    font-size: clamp(19px, 2.6vw, 27px);
+    margin: 0 0 6px;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.step {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 18px;
+    transition: box-shadow 0.2s;
+}
+
+.step:hover {
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.step-label {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--muted);
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.arrow {
+    text-align: center;
+    font-size: 21px;
+    color: #999999;
+    line-height: 26px;
+}
+
+.number-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+.number-block {
+    flex: 1;
+    text-align: center;
+}
+
+.number {
+    font-size: clamp(25px, 4vw, 36px);
+    font-weight: bold;
+}
+
+.red {
+    color: var(--red);
+}
+
+.label {
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.clean-arrow {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.clean-arrow strong {
+    display: block;
+    font-size: 26px;
+}
+
+.center {
+    text-align: center;
+}
+
+.description {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-top: 5px;
+}
+
+.main-label {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.duration-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+}
+
+.duration {
+    background: #F0F0F0;
+    padding: 12px 6px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 12px;
+}
+
+.duration strong {
+    display: block;
+    font-size: 19px;
+    margin: 7px 0;
+}
+
+.duration.selected {
+    background: var(--red);
+    color: white;
+}
+
+.indicators {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.indicator {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+    background: #FAFAFA;
+}
+
+.indicator:hover {
+    border-color: var(--red);
+}
+
+.indicator-title {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.formula {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: var(--red);
+    margin: 10px 0;
+}
+
+.fraction {
+    display: inline-flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.numerator {
+    border-bottom: 1.5px solid var(--red);
+    padding: 0 9px 3px;
+}
+
+.denominator {
+    padding: 3px 9px 0;
+}
+
+details {
+    margin-top: 9px;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--red);
+    text-align: center;
+}
+
+details p {
+    margin: 8px 0 0;
+}
+
+.criteria {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 10px 0;
+}
+
+.criterion {
+    padding: 9px 25px;
+    background: #F2F2F2;
+    border: 1px solid #DDDDDD;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.footer {
+    font-size: 10px;
+    color: #888888;
+    text-align: center;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 9px;
+    }
+
+    .step {
+        padding: 10px;
+    }
+
+    .number-row {
+        gap: 8px;
+    }
+
+    .duration strong {
+        font-size: 15px;
+    }
+
+    .indicators {
+        gap: 6px;
+    }
+
+    .indicator {
+        padding: 8px;
+    }
+
+    .criterion {
+        padding: 8px 18px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Identification of Potential Consumers</h1>
+        <div class="subtitle">
+            Individual-level behavioural screening
+        </div>
+    </div>
+
+    <!-- STEP 1 -->
+
+    <div class="step">
+
+        <div class="step-label">
+            01 — Data Cleaning
+        </div>
+
+        <div class="number-row">
+
+            <div class="number-block">
+                <div class="number">6,745</div>
+                <div class="label">
+                    Original cross-border visitors
+                </div>
+            </div>
+
+            <div class="clean-arrow">
+                <strong>&rarr;</strong>
+                Cleaning
+            </div>
+
+            <div class="number-block">
+                <div class="number red">6,256</div>
+                <div class="label">
+                    Valid Shenzhen visitors
+                </div>
+            </div>
+
+        </div>
+
+        <details>
+            <summary>View cleaning method</summary>
+            <p>
+                Observation period:
+                9–16 December 2024.
+                Invalid Shenzhen stays, abnormal times
+                and unreasonable stay durations
+                were excluded.
+            </p>
+        </details>
+
+    </div>
+
+    <div class="arrow">&darr;</div>
+
+    <!-- STEP 2 -->
+
+    <div class="step">
+
+        <div class="step-label">
+            02 — Spatial Matching
+        </div>
+
+        <div class="center">
+
+            <div class="main-label">
+                Stays in Consumption-related Grids
+            </div>
+
+            <div class="description">
+                1 km × 1 km grids
+                &nbsp; | &nbsp;
+                At least 30 consumption-related POIs
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="arrow">&darr;</div>
+
+    <!-- STEP 3 -->
+
+    <div class="step">
+
+        <div class="step-label">
+            03 — Stay-level Classification
+        </div>
+
+        <div class="duration-row">
+
+            <div class="duration">
+                Short stays
+                <strong>1–15 min</strong>
+                Not selected
+            </div>
+
+            <div class="duration selected">
+                Medium stays
+                <strong>16–120 min</strong>
+                Selected
+            </div>
+
+            <div class="duration">
+                Long stays
+                <strong>Long-duration</strong>
+                Not selected
+            </div>
+
+        </div>
+
+        <details>
+            <summary>Why medium-duration stays?</summary>
+            <p>
+                Medium-duration stays are used as a
+                proxy for potential consumption
+                activities within consumption-related
+                grids. They do not confirm actual
+                purchases or spending.
+            </p>
+        </details>
+
+    </div>
+
+    <div class="arrow">&darr;</div>
+
+    <!-- STEP 4 -->
+
+    <div class="step">
+
+        <div class="step-label">
+            04 — Individual-level Indicators
+        </div>
+
+        <div class="indicators">
+
+            <div class="indicator">
+
+                <div class="indicator-title">
+                    Daily Frequency
+                </div>
+
+                <div class="formula">
+                    F<sub>i</sub> =
+                    <span class="fraction">
+                        <span class="numerator">
+                            M<sub>i</sub>
+                        </span>
+                        <span class="denominator">
+                            D<sub>i</sub>
+                        </span>
+                    </span>
+                </div>
+
+                <div class="description">
+                    Medium-duration stays
+                    per active day
+                </div>
+
+                <details>
+                    <summary>Indicator definition</summary>
+                    <p>
+                        M = Number of medium-duration
+                        stays in consumption-related grids.
+                    </p>
+                    <p>
+                        D = Number of active days.
+                    </p>
+                    <p>
+                        Calculated separately for
+                        each individual.
+                    </p>
+                </details>
+
+            </div>
+
+            <div class="indicator">
+
+                <div class="indicator-title">
+                    Stay Proportion
+                </div>
+
+                <div class="formula">
+                    P<sub>i</sub> =
+                    <span class="fraction">
+                        <span class="numerator">
+                            M<sub>i</sub>
+                        </span>
+                        <span class="denominator">
+                            C<sub>i</sub>
+                        </span>
+                    </span>
+                </div>
+
+                <div class="description">
+                    Share of medium-duration stays
+                    in consumption-related grids
+                </div>
+
+                <details>
+                    <summary>Indicator definition</summary>
+                    <p>
+                        M = Number of medium-duration
+                        stays in consumption-related grids.
+                    </p>
+                    <p>
+                        C = Total number of stays
+                        in consumption-related grids.
+                    </p>
+                    <p>
+                        Calculated separately for
+                        each individual.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="arrow">&darr;</div>
+
+    <!-- STEP 5 -->
+
+    <div class="step">
+
+        <div class="step-label">
+            05 — Alternative Screening Criteria
+        </div>
+
+        <div class="criteria">
+            <div class="criterion">D1</div>
+            <div class="criterion">D2</div>
+            <div class="criterion">D3</div>
+        </div>
+
+        <div class="description center">
+            Comparison of different behavioural thresholds
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Source: Cross-border mobile signalling data
+        and 2024 Shenzhen POI data.<br>
+        Potential consumption is inferred from
+        observed stay behaviour.
+    </div>
+
+</div>
+
+</body>
+</html>
